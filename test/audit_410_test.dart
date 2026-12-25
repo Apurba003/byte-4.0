@@ -213,7 +213,7 @@ void main() {
   });
 
   test('wiring: har surface spring/budget/seek interpolation use kare', () {
-    String read(String p) => File(p).readAsStringSync();
+    String read(String p) => File(p).readAsStringSync().replaceAll('\r\n', '\n'); // Windows CRLF checkout
     final shell = read('lib/ui/shell.dart');
     expect(shell, contains('ByteMotion.springTo(bar'), reason: 'bar fold physics spring');
     expect(shell, contains('moving: moving'), reason: 'hilta bar blur band');

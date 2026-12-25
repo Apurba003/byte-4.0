@@ -67,7 +67,7 @@ void main() {
           reason: 'Max +9 web par +8 cap, -3 limiter guard');
       final gains = (backend.lastEq?['gains'] as List).cast<double>();
       expect(gains.first, greaterThan(3), reason: 'bass shelf low band par');
-      final html = File('web/index.html').readAsStringSync();
+      final html = File('web/index.html').readAsStringSync().replaceAll('\r\n', '\n');
       expect(html, contains('lim.threshold.value = -3'));
       expect(html, contains('lim.ratio.value = 20'));
     });
@@ -90,7 +90,7 @@ void main() {
       expect(b.lastEq?['enabled'], isFalse);
       IosSoundBackend.labOwnsEq = false;
       IosSoundBackend.loudBassGains = List<double>.filled(IosSoundBackend.bands.length, 0);
-      final m = File('ios/Runner/ByteEQ.m').readAsStringSync();
+      final m = File('ios/Runner/ByteEQ.m').readAsStringSync().replaceAll('\r\n', '\n');
       expect(m, contains('limiterGainFor'), reason: 'native envelope limiter');
       expect(m, contains('0.7079f'), reason: '-3 dB ceiling');
       expect(m, contains('boostGain'));
@@ -192,12 +192,12 @@ void main() {
     });
 
     test('adaptive earn wiring: cap lossless tak, stall par notch neeche', () {
-      final src = File('lib/player/byte_handler.dart').readAsStringSync();
+      final src = File('lib/player/byte_handler.dart').readAsStringSync().replaceAll('\r\n', '\n');
       expect(src, contains('cap.index < AudioQuality.lossless.index'),
           reason: 'stable play par lossless tier earn');
       expect(src, contains('AudioQuality.normal\n        : AudioQuality.high'),
           reason: 'start adaptive hi rehta hai, seedha lossless nahi');
-      final addons = File('lib/data/addons.dart').readAsStringSync();
+      final addons = File('lib/data/addons.dart').readAsStringSync().replaceAll('\r\n', '\n');
       expect(addons, contains("'lossless'"), reason: 'addon se lossless maanga jata hai');
     });
   });
@@ -255,13 +255,13 @@ void main() {
     });
 
     test('buffer/preload/adaptive wiring source mein hai', () {
-      final src = File('lib/player/byte_handler.dart').readAsStringSync();
+      final src = File('lib/player/byte_handler.dart').readAsStringSync().replaceAll('\r\n', '\n');
       expect(src, contains('bufferForPlaybackAfterRebufferDuration: Duration(seconds: 10)'),
           reason: 'rebuffer ke baad zyada slack, ruk-ruk kam');
       expect(src, contains('_rebufferEpisodes'), reason: 'chhote rebuffer bhi cap girayein');
       expect(src, contains('_preloadHealthy'), reason: 'next preload current buffer se compete na kare');
       expect(src, contains('_bufferAheadMs >= 15000'), reason: 'deck preload gate');
-      final dl = File('lib/data/downloads.dart').readAsStringSync();
+      final dl = File('lib/data/downloads.dart').readAsStringSync().replaceAll('\r\n', '\n');
       expect(dl, contains('BackgroundFetchBudget.throttle'), reason: 'aggregate background cap');
     });
   });

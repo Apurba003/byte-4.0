@@ -208,7 +208,7 @@ void main() {
     test('a guest is told what his device skips of the host\'s sound', () {
       final host = {...mySound(), 'semis': -2.0, 'xfOn': true};
       expect(SoundCaps.android.skippedIn(host), isEmpty);
-      expect(SoundCaps.ios.skippedIn(host), ['reverb', 'loudness', 'crossfeed', 'spatial audio', 'pitch']); // 4.0 spatial default Wide
+      expect(SoundCaps.ios.skippedIn(host), ['reverb', 'loudness', 'crossfeed', 'pitch']); // host ne spatial chhua nahi = skipped nahi (audit_404)
       expect(SoundCaps.web.skippedIn(host), ['reverb', 'balance', 'pitch']); // 4.0 web crossfeed graph mein asal hai
       expect(SoundCaps.desktop.skippedIn(host), isEmpty);
     });

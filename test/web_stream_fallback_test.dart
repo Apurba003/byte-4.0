@@ -90,11 +90,12 @@ void main() {
     expect(calls, lessThanOrEqualTo(4));
   });
 
-  // 2.0.4 QA: missing asked quality falls to the nearest at-or-above,
-  // never silently to the lowest link in the map.
-  test('quality fallback picks nearest at-or-above, else best', () {
+  // 4.0.3: missing asked quality falls to the nearest at-or-below
+  // (downgrade par 320 wapas aane se ruk-ruk hota tha); neeche kuch
+  // na ho tabhi upar wala.
+  test('quality fallback picks nearest at-or-below, else above', () {
     final links = {'low': 'l', 'high': 'h'};
-    expect(WebStreamFallback.pickLink(links, AudioQuality.normal), 'h');
+    expect(WebStreamFallback.pickLink(links, AudioQuality.normal), 'l');
     expect(WebStreamFallback.pickLink(links, AudioQuality.high), 'h');
     expect(WebStreamFallback.pickLink({'low': 'l', 'normal': 'n'}, AudioQuality.high), 'n');
     expect(WebStreamFallback.pickLink(const {}, AudioQuality.high), isNull);

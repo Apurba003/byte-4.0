@@ -40,7 +40,7 @@ void main() {
     expect(ByteDesktopAudio.boostedVolume(1, 4), closeTo(84.1, 0.5), reason: 'no limiter Windows par, ceiling 84.1 hi guard hai');
     expect(ByteDesktopAudio.boostedVolume(1, 12), closeTo(84.1, 0.5));
     expect(ByteDesktopAudio.boostedVolume(0.5, 4), closeTo(79.2, 0.5), reason: 'headroom par poora boost');
-    expect(ByteDesktopAudio.boostedVolume(1, 0), closeTo(84.1, 0.5));
+    expect(ByteDesktopAudio.boostedVolume(1, 0), 100, reason: 'boost off = untouched, ceiling sirf boost on par');
   });
 
   test('player 3 dots menu mein Audio Lab row hai', () {

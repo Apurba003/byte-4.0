@@ -61,7 +61,7 @@ void main() {
     });
 
     test('boosted volume: ceiling 84.1 (4.0.3 -1.5dB)', () {
-      expect(ByteDesktopAudio.boostedVolume(1, 0), closeTo(84.1, 0.5));
+      expect(ByteDesktopAudio.boostedVolume(1, 0), 100, reason: 'boost off = untouched, ceiling sirf boost on par');
       expect(ByteDesktopAudio.boostedVolume(1, 4), closeTo(84.1, 0.5)); // 4.0.3 ceiling 84.1
       expect(ByteDesktopAudio.boostedVolume(0.5, 4), closeTo(79.2, 0.5), reason: 'headroom par poora +4 boost, ceiling ke neeche');
       expect(ByteDesktopAudio.boostedVolume(1, 12), closeTo(84.1, 0.5), reason: 'boost cap +6, ceiling 84.1');

@@ -13,10 +13,10 @@ import 'package:flutter_test/flutter_test.dart';
 // continuity), glass blur budget (hilti surface par live blur nahi),
 // seek har frame interpolate, har cheez animated, reduce-motion respect.
 void main() {
-  test('version 4.0.1 hai, pubspec 4.0.1+401, credit Apurba Laskar', () {
-    expect(Brand.version, '4.0.1');
+  test('version 4.0.2 hai, pubspec 4.0.2+402, credit Apurba Laskar', () {
+    expect(Brand.version, '4.0.2');
     expect(Brand.owner, 'Apurba Laskar');
-    expect(File('pubspec.yaml').readAsStringSync(), contains('version: 4.0.1+401'));
+    expect(File('pubspec.yaml').readAsStringSync(), contains('version: 4.0.2+402'));
   });
 
   testWidgets('spring physics: overshoot, settle, velocity continuity, reduce instant', (t) async {
